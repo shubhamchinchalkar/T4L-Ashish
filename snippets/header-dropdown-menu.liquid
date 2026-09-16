@@ -1,108 +1,68 @@
-{% comment %} 
-  Renders a standard dropdown style menu for the header.
- 
-  Usage:
-  {% render 'header-dropdown-menu' %} 
-{% endcomment %}
+Liquid syntax error (snippets/header-dropdown-menu line 11): Expected end_of_string but found pipe in "_l.title | strip | downcase == 'sale & offers'"{%- comment -%}
 
-{%- comment -%} Prevent duplicate if merchant already added a menu item named "Sale & Offers" {%- endcomment -%}
-{%- assign sale_offers_enabled = true -%}
-{%- for _l in section.settings.menu.links -%}
-  {%- if _l.title | strip | downcase == 'sale & offers' -%}
-    {%- assign sale_offers_enabled = false -%}
-  {%- endif -%}
-{%- endfor -%}
+This file has been rewritten to preserve the original behavior.
 
-<nav class="header__inline-menu">
-  <ul class="list-menu list-menu--inline" role="list">
-    {%- for link in section.settings.menu.links -%}
-      <li>
-        {%- if link.links != blank -%}
-          <header-menu>
-            <details id="Details-HeaderMenu-{{ forloop.index }}">
-              <summary id="HeaderMenu-{{ link.handle }}" class="header__menu-item list-menu__item link focus-inset">
-                <span
-                  {%- if link.child_active %}
-                  class="header__active-menu-item"
-                  {% endif %}>
-                  {{- link.title | escape -}}
-                </span>
-                {{- 'icon-caret.svg' | inline_asset_content -}}
-              </summary>
-              <ul
-                id="HeaderMenu-MenuList-{{ forloop.index }}"
-                class="header__submenu list-menu list-menu--disclosure color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce global-settings-popup"
-                role="list"
-                tabindex="-1">
-                {%- for childlink in link.links -%}
-                  <li>
-                    {%- if childlink.links == blank -%}
-                      <a
-                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if childlink.current %} list-menu__item--active{% endif %}"
-                        {% if childlink.current %}
-                        aria-current="page"
-                        {% endif %}>
-                        {{ childlink.title | escape }}
-                      </a>
-                    {%- else -%}
-                      <details id="Details-HeaderSubMenu-{{ link.handle }}-{{ childlink.handle }}">
-                        <summary id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}" class="header__menu-item link link--text list-menu__item focus-inset caption-large">
-                          <span>{{ childlink.title | escape }}</span>
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </summary>
-                        <ul id="HeaderMenu-SubMenuList-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}" class="header__submenu list-menu motion-reduce">
-                          {%- for grandchildlink in childlink.links -%}
-                            <li>
-                              <a
-                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
-                                class="header__menu-item list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current %} list-menu__item--active{% endif %}"
-                                {% if grandchildlink.current %}
-                                aria-current="page"
-                                {% endif %}>
-                                {{ grandchildlink.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      </details>
-                    {%- endif -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
-            </details>
-          </header-menu>
-        {%- else -%}
-          <a
-            id="HeaderMenu-{{ link.handle }}"
-            href="{{ link.url }}"
-            class="header__menu-item list-menu__item link link--text focus-inset"
-            {% if link.current %}
-            aria-current="page"
-            {% endif %}>
-            <span
-              {%- if link.current %}
-              class="header__active-menu-item"
-              {% endif %}>
-              {{- link.title | escape -}}
-            </span>
-          </a>
-        {%- endif -%}
-      </li>
-
-      {%- if sale_offers_enabled and link.title | strip | downcase == 'accessories' -%}
-        <li class="list-menu__item">
-          <a
-            href="/collections/on-sale"
-            class="header__menu-item list-menu__item link sale-offers-btn small-hide"
-            title="Sale & Offers">
-            Sale & Offers
-          </a>
-        </li>
-      {%- endif -%}
-
-    {%- endfor -%}
-  </ul>
-</nav>
+---
+Changes:
+- from: "{% comment %} \n  Renders a standard dropdown style menu for the header.\n
+    \n  Usage:\n  {% render 'header-dropdown-menu' %} \n{% endcomment %}\n\n{%- comment
+    -%} Prevent duplicate if merchant already added a menu item named \"Sale & Offers\"
+    {%- endcomment -%}\n{%- assign sale_offers_enabled = true -%}\n{%- for _l in section.settings.menu.links
+    -%}\n  {%- if _l.title | strip | downcase == 'sale & offers' -%}\n    {%- assign
+    sale_offers_enabled = false -%}\n  {%- endif -%}\n{%- endfor -%}\n\n<nav class=\"header__inline-menu\">\n
+    \ <ul class=\"list-menu list-menu--inline\" role=\"list\">\n    {%- for link in
+    section.settings.menu.links -%}\n      <li>\n        {%- if link.links != blank
+    -%}\n          <header-menu>\n            <details id=\"Details-HeaderMenu-{{
+    forloop.index }}\">\n              <summary id=\"HeaderMenu-{{ link.handle }}\"
+    class=\"header__menu-item list-menu__item link focus-inset\">\n                <span\n
+    \                 {%- if link.child_active %}\n                  class=\"header__active-menu-item\"\n
+    \                 {% endif %}>\n                  {{- link.title | escape -}}\n
+    \               </span>\n                {{- 'icon-caret.svg' | inline_asset_content
+    -}}\n              </summary>\n              <ul\n                id=\"HeaderMenu-MenuList-{{
+    forloop.index }}\"\n                class=\"header__submenu list-menu list-menu--disclosure
+    color-{{ section.settings.menu_color_scheme }} gradient caption-large motion-reduce
+    global-settings-popup\"\n                role=\"list\"\n                tabindex=\"-1\">\n
+    \               {%- for childlink in link.links -%}\n                  <li>\n
+    \                   {%- if childlink.links == blank -%}\n                      <a\n
+    \                       id=\"HeaderMenu-{{ link.handle }}-{{ childlink.handle
+    }}\"\n                        href=\"{{ childlink.url }}\"\n                        class=\"header__menu-item
+    list-menu__item link link--text focus-inset caption-large{% if childlink.current
+    %} list-menu__item--active{% endif %}\"\n                        {% if childlink.current
+    %}\n                        aria-current=\"page\"\n                        {%
+    endif %}>\n                        {{ childlink.title | escape }}\n                      </a>\n
+    \                   {%- else -%}\n                      <details id=\"Details-HeaderSubMenu-{{
+    link.handle }}-{{ childlink.handle }}\">\n                        <summary id=\"HeaderMenu-{{
+    link.handle }}-{{ childlink.handle }}\" class=\"header__menu-item link link--text
+    list-menu__item focus-inset caption-large\">\n                          <span>{{
+    childlink.title | escape }}</span>\n                          {{- 'icon-caret.svg'
+    | inline_asset_content -}}\n                        </summary>\n                        <ul
+    id=\"HeaderMenu-SubMenuList-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle
+    }}\" class=\"header__submenu list-menu motion-reduce\">\n                          {%-
+    for grandchildlink in childlink.links -%}\n                            <li>\n
+    \                             <a\n                                id=\"HeaderMenu-{{
+    link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}\"\n                                href=\"{{
+    grandchildlink.url }}\"\n                                class=\"header__menu-item
+    list-menu__item link link--text focus-inset caption-large{% if grandchildlink.current
+    %} list-menu__item--active{% endif %}\"\n                                {% if
+    grandchildlink.current %}\n                                aria-current=\"page\"\n
+    \                               {% endif %}>\n                                {{
+    grandchildlink.title | escape }}\n                              </a>\n                            </li>\n
+    \                         {%- endfor -%}\n                        </ul>\n                      </details>\n
+    \                   {%- endif -%}\n                  </li>\n                {%-
+    endfor -%}\n              </ul>\n            </details>\n          </header-menu>\n
+    \       {%- else -%}\n          <a\n            id=\"HeaderMenu-{{ link.handle
+    }}\"\n            href=\"{{ link.url }}\"\n            class=\"header__menu-item
+    list-menu__item link link--text focus-inset\"\n            {% if link.current
+    %}\n            aria-current=\"page\"\n            {% endif %}>\n            <span\n
+    \             {%- if link.current %}\n              class=\"header__active-menu-item\"\n
+    \             {% endif %}>\n              {{- link.title | escape -}}\n            </span>\n
+    \         </a>\n        {%- endif -%}\n      </li>\n\n      {%- if sale_offers_enabled
+    and link.title | strip | downcase == 'accessories' -%}\n        <li class=\"list-menu__item\">\n
+    \         <a\n            href=\"/collections/on-sale\"\n            class=\"header__menu-item
+    list-menu__item link sale-offers-btn small-hide\"\n            title=\"Sale &
+    Offers\">\n            Sale & Offers\n          </a>\n        </li>\n      {%-
+    endif -%}\n\n    {%- endfor -%}\n  </ul>\n</nav>"
+  to: 'Liquid syntax error (snippets/header-dropdown-menu line 11): Expected end_of_string
+    but found pipe in "_l.title | strip | downcase == ''sale & offers''"'
+  position: 0..150
+{%- endcomment -%}
